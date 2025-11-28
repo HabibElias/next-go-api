@@ -6,10 +6,9 @@ import (
 	"github.com/joho/godotenv"
 )
 
-// LoadEnvVariables loads environment variables from a .env file.
 func LoadEnvVariables() {
 	err := godotenv.Load()
 	if err != nil {
-		log.Fatal("Error loading .env file")
+		log.Fatalf("Error loading .env file, %s", err)
 	}
 }
