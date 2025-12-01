@@ -15,6 +15,12 @@ func GetUserByID(id uint) (*models.User, error) {
 	return &user, err
 }
 
+func GetUserByEmail(email string) (*models.User, error) {
+	var user models.User
+	err := tools.DB.Where(models.User{Email: email}).First(&user).Error
+	return &user, err
+}
+
 func GetAllUsers() ([]models.User, error) {
 	var users []models.User
 	err := tools.DB.Find(&users).Error
