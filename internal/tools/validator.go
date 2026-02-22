@@ -38,6 +38,12 @@ func Validate(val interface{}) map[string][]string {
 					break
 				}
 			}
+			if rule == "integer" {
+				if !(field.Kind() == reflect.Uint) {
+					errors[fieldType.Tag.Get("json")] = append(errors[fieldType.Tag.Get("json")],
+						"field must be type of integer")
+				}
+			}
 			if strings.HasPrefix(rule, "min=") {
 				min, err := strconv.Atoi(strings.TrimPrefix(rule, "min="))
 				if err != nil {

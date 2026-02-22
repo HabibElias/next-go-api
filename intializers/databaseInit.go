@@ -12,6 +12,7 @@ func InitDatabase() {
 
 	err := tools.DB.AutoMigrate(
 		&models.User{},
+		&models.Todo{},
 	)
 	if err != nil {
 		log.Fatal("Migration failed:", err)

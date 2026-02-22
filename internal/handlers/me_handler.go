@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"log"
 	"net/http"
 
 	"github.com/HabibELias/next-go-api/internal/helpers"
@@ -14,6 +15,8 @@ type MeResponse struct {
 }
 
 func Me(w http.ResponseWriter, r *http.Request) {
+	log.Println("[POST] /me")
+
 	// get the ctx user id
 	email := r.Context().Value(middleware.ContextKeyEmail)
 	emailStr, ok := email.(string)

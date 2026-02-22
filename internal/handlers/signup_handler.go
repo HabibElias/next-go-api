@@ -3,6 +3,7 @@ package handlers
 import (
 	"encoding/json"
 	"io"
+	"log"
 	"net/http"
 
 	"github.com/HabibELias/next-go-api/internal/helpers"
@@ -22,6 +23,8 @@ type SignUpResponse struct {
 }
 
 func SignUpHandler(w http.ResponseWriter, r *http.Request) {
+	log.Println("[POST] /auth/sign-up")
+
 	reqBody, err := io.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "invalid payload", http.StatusBadRequest)
@@ -43,7 +46,7 @@ func SignUpHandler(w http.ResponseWriter, r *http.Request) {
 			helpers.RespondWithError(w, http.StatusInternalServerError, `{"error":"failed to encode validation errors"}`)
 			return
 		}
-		helpers.RespondWithError(w, 422, string(b))
+		helpers.RespondWithError(w, http.StatusUnprocessableEntity, string(b))
 		return
 	}
 

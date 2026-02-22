@@ -34,4 +34,16 @@ func Handler(r *chi.Mux) {
 	r.Post("/me", func(w http.ResponseWriter, r *http.Request) {
 		middleware.Auth(http.HandlerFunc(Me)).ServeHTTP(w, r)
 	})
+
+	r.Route("/api", func(r chi.Router) {
+		r.Use(middleware.Auth)
+
+		r.Get("/todos", GetMyTodos)
+
+		r.Post("/todos", InsertUserTodo)
+
+		r.Delete("/todos/{id}", DeleteUserTodo)
+
+		r.Patch("/todos/{id}", UpdateUserTodo)
+	})
 }
